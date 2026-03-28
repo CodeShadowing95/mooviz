@@ -26,6 +26,28 @@ export const fetchMovies = async ({ query } : { query: any }) => {
     return data.results;
 }
 
+export const fetchMovieDetails = async (movieId: string): Promise<MovieDetails> => {
+    try {
+        if (!movieId) {
+            throw new Error("Missing movieId");
+        }
+
+        const response = await fetch(`${TMDB_CONFIG.BASE_URL}/movie/${encodeURIComponent(movieId)}`, {
+            method: 'GET',
+            headers : TMDB_CONFIG.headers,
+        });
+
+        if(!response.ok) throw new Error(`Failed to fetch movie details (${response.status})`);
+
+        const data = await response.json();
+
+        return data;
+    } catch (error) {
+        console.error(error);
+        throw error;
+    }
+}
+
 /*
 const url = 'https://api.themoviedb.org/3/keyword/keyword_id/movies';
 const options = {
